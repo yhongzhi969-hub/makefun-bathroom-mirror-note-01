@@ -1,11 +1,13 @@
-// The Funniest One-Line Note You'd Stick on a Bathroom Mirror — a make.fun one-line entry.
-// Writes the entry line to /output/entry.txt (or $MAKEFUN_OUTPUT_DIR/entry.txt).
-import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+// A note for the bathroom mirror, before the day gets loud.
+// Writing it to entry.txt is all this little program does.
+import { mkdir, writeFile } from "node:fs/promises";
+import path from "node:path";
 
-const line = "You don't have to be the whole sunrise today. Just be the first coffee: warm, necessary, and gone before questions.";
+const note =
+  "You don't have to be the whole sunrise today. Just be the first coffee: warm, necessary, and gone before questions.";
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), line, "utf8");
-console.log(line);
+const folder = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+await mkdir(folder, { recursive: true });
+await writeFile(path.join(folder, "entry.txt"), note, "utf8");
+// And say it out loud for whoever runs this by hand.
+process.stdout.write(note + "\n");
